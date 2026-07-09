@@ -1,59 +1,36 @@
-# AngularModernoApi
+# 🚀 Enterprise Angular Layout - Feature-Based Architecture
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.11.
+Este proyecto es una aplicación web moderna desarrollada en **Angular** que implementa una arquitectura orientada a características (**Feature-Based Architecture**), combinada con los principios de separación de responsabilidades de **Clean Architecture** y **Domain-Driven Design (DDD)** aplicados al Frontend.
 
-## Development server
+El objetivo principal es lograr un desacoplamiento absoluto de los componentes, garantizar un alto rendimiento mediante carga perezosa (*Lazy Loading*) estructural y facilitar la escalabilidad del sistema a nivel corporativo.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## 🏗️ Estructura del Proyecto y Capas Arquitectónicas
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+La aplicación organiza su código según el propósito de negocio de cada archivo, dividiéndose en tres grandes pilares globales dentro del directorio `src/app/`:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```text
+src/app/
+├── core/                             # 1. EL CORAZÓN DE LA APLICACIÓN
+│   ├── interceptors/                 # Interceptores HTTP globales (Manejo de errores, auth)
+│   └── layout/                       # Estructura e interfaz global y única del sitio
+│       ├── header/                   # Barra superior
+│       ├── sidebar/                  # Menú de navegación lateral con routerLinkActive
+│       ├── footer/                   # Pie de página
+│       └── main-layout/              # Componente contenedor estructural (Une el Layout)
+│
+├── shared/                           # 2. COMPONENTES Y UTILIDADES COMPARTIDAS
+│   └── components/
+│       └── loading-spinner/          # Componente atómico de carga, 100% reutilizable
+│
+├── features/                         # 3. CARACTERÍSTICAS DEL NEGOCIO (DOMINIOS)
+│   └── users/                        # Característica autónoma: Gestión de Usuarios
+│       ├── components/               # Dumb Components (Presentación - user-card)
+│       ├── pages/                    # Smart Components (Contenedores de ruta - user-list)
+│       ├── services/                 # Servicios y tipados exclusivos del dominio de usuarios
+│       └── users.routes.ts           # Enrutador hijo aislado para esta feature
+│
+├── app.config.ts                     # Configuración global del framework (Providers, HTTP)
+├── app.routes.ts                     # Enrutador maestro (Orquesta el Lazy Loading de Features)
+└── main.ts                           # Punto de entrada y arranque de la aplicación
