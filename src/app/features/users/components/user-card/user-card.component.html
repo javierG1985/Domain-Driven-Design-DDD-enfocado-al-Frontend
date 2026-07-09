@@ -1,0 +1,7 @@
+<div class="user-card">
+  <h3>{{ user().name }}</h3>
+  <p><strong>Email:</strong> {{ user().email }}</p>
+  <p><strong>Empresa:</strong> {{ user().company.name }}</p>
+  
+  <button (click)="onSelectUser()">Ver Detalles</button>
+</div>

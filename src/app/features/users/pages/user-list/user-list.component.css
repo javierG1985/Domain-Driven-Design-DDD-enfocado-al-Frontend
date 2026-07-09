@@ -1,0 +1,38 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+header {
+  margin-bottom: 32px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 20px;
+}
+
+header h1 {
+  color: #111;
+  margin: 0 0 8px 0;
+  font-size: 2.5rem;
+}
+
+header p {
+  color: #666;
+  margin: 0;
+}
+
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.loading-box {
+  text-align: center;
+  padding: 60px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  color: #888;
+  font-style: italic;
+}

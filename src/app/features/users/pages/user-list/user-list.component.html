@@ -1,0 +1,20 @@
+<div class="container">
+  <header>
+    <h1>Directorio Profesional</h1>
+    <p>Consumiendo datos reactivos de una API externa</p>
+  </header>
+
+  @if (loading()) {
+    <app-loading-spinner message="Conectando de forma segura con el servidor de usuarios..." />
+  } @else {
+    <div class="user-grid">
+      @for (item of users(); track item.id) {
+        <app-user-card 
+          [user]="item" 
+          (userClicked)="handleUserSelection($event)" />
+      } @empty {
+        <p>No se encontraron registros de usuarios.</p>
+      }
+    </div>
+  }
+</div>
